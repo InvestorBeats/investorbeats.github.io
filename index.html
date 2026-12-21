@@ -79,6 +79,8 @@
     box-shadow:0 8px 30px rgba(238,42,123,.38);
   }
   .btn-ig:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 12px 38px rgba(238,42,123,.48)}
+  .btn-yt{background:#e60000;color:#fff;box-shadow:0 8px 30px rgba(230,0,0,.35)}
+  .btn-yt:hover{background:#ff1a1a;transform:translateY(-2px);box-shadow:0 12px 38px rgba(230,0,0,.45)}
   .btn svg{width:18px;height:18px;fill:currentColor}
 
   /* Nav */
@@ -116,6 +118,8 @@
   .hero-cta .btn{padding:12px 16px;font-size:14px;gap:8px}
   .hero-cta .btn svg{width:17px;height:17px}
   @media(max-width:940px){.hero-cta{gap:14px}.hero-cta .btn{padding:13px 22px;font-size:15px;gap:9px}}
+  /* Four pills: an even 2x2 grid, stacked on phones. */
+  @media(min-width:521px){.hero-cta{display:grid;grid-template-columns:repeat(2,max-content)}.hero-cta .btn{justify-content:center}}
   .hero-tags{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
   .htag{display:inline-flex;align-items:center;gap:9px;padding:10px 16px;border-radius:999px;
     background:rgba(0,255,136,.08);border:1px solid rgba(0,255,136,.28);
@@ -146,21 +150,10 @@
   .player-bar .viewers{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:7px}
   .player-bar .viewers .rd{width:7px;height:7px;border-radius:50%;background:var(--red)}
 
-  /* Ticker */
+  /* Ticker (TradingView widget) */
   .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-    background:rgba(255,255,255,.02);overflow:hidden;padding:14px 0;position:relative}
-  .ticker:before,.ticker:after{content:"";position:absolute;top:0;bottom:0;width:90px;z-index:2;pointer-events:none}
-  .ticker:before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
-  .ticker:after{right:0;background:linear-gradient(270deg,var(--bg),transparent)}
-  .ticker-track{display:flex;gap:38px;width:max-content;animation:scroll 38s linear infinite}
-  .ticker:hover .ticker-track{animation-play-state:paused}
-  @keyframes scroll{to{transform:translateX(-50%)}}
-  .tick{display:flex;align-items:center;gap:9px;font-size:14px;white-space:nowrap}
-  .tick .sym{font-weight:600;font-family:'Space Grotesk'}
-  .tick .px{color:var(--muted)}
-  .tick .chg{font-weight:600}
-  .tick .up{color:var(--green)}
-  .tick .down{color:var(--red)}
+    background:rgba(255,255,255,.02);overflow:hidden;min-height:72px}
+  .ticker-note{text-align:center;color:var(--muted);font-size:11.5px;padding-top:6px}
 
   /* Sections */
   section{padding:76px 0}
@@ -240,6 +233,10 @@
           <svg viewBox="0 0 24 24"><path d="M4 2 2.5 6v14h5v3h3l3-3h4L22 15V2H4Zm16 12-3 3h-5l-3 3v-3H5.5V4H20v10Z"/><path d="M15 7h2v6h-2zM10 7h2v6h-2z"/></svg>
           Watch Live
         </a>
+        <a class="btn btn-yt" href="https://www.youtube.com/@InvestorBeatsTV" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+          Watch on YouTube
+        </a>
         <a class="btn btn-ghost" href="https://x.com/InvestorBeats" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.8l-5.3-6.9L4.8 22H1.7l8.1-9.3L1 2h7l4.8 6.3L18.9 2Zm-2.4 18h1.9L7.6 3.9H5.6L16.5 20Z"/></svg>
           Follow on X
@@ -271,8 +268,9 @@
 </div>
 
 <!-- TICKER -->
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-track" id="tickerTrack"></div>
+<div class="ticker" id="ticker">
+  <div class="ticker-note">Quotes by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> · stocks delayed</div>
+  <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div>
 </div>
 
 <!-- FEATURES -->
@@ -313,6 +311,10 @@
         <svg viewBox="0 0 24 24"><path d="M4 2 2.5 6v14h5v3h3l3-3h4L22 15V2H4Zm16 12-3 3h-5l-3 3v-3H5.5V4H20v10Z"/><path d="M15 7h2v6h-2zM10 7h2v6h-2z"/></svg>
         Follow on Twitch
       </a>
+      <a class="btn btn-yt" href="https://www.youtube.com/@InvestorBeatsTV" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+        Subscribe on YouTube
+      </a>
       <a class="btn btn-ghost" href="https://x.com/InvestorBeats" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.8l-5.3-6.9L4.8 22H1.7l8.1-9.3L1 2h7l4.8 6.3L18.9 2Zm-2.4 18h1.9L7.6 3.9H5.6L16.5 20Z"/></svg>
         Follow on X
@@ -338,6 +340,9 @@
         <a href="https://www.twitch.tv/investorbeats" target="_blank" rel="noopener" aria-label="Twitch">
           <svg viewBox="0 0 24 24"><path d="M4 2 2.5 6v14h5v3h3l3-3h4L22 15V2H4Zm16 12-3 3h-5l-3 3v-3H5.5V4H20v10Z"/><path d="M15 7h2v6h-2zM10 7h2v6h-2z"/></svg>
         </a>
+        <a href="https://www.youtube.com/@InvestorBeatsTV" target="_blank" rel="noopener" aria-label="YouTube">
+          <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+        </a>
         <a href="https://x.com/InvestorBeats" target="_blank" rel="noopener" aria-label="X">
           <svg viewBox="0 0 24 24"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.8l-5.3-6.9L4.8 22H1.7l8.1-9.3L1 2h7l4.8 6.3L18.9 2Zm-2.4 18h1.9L7.6 3.9H5.6L16.5 20Z"/></svg>
         </a>
@@ -352,18 +357,23 @@
 </footer>
 
 <script>
-  // Mock ticker data — replace with a live feed (e.g. Finnhub/Polygon) later.
-  const data = [
-    ['SPY','627.40','+0.62%',1],['QQQ','561.18','+0.88%',1],['BTC','$68,420','+2.14%',1],
-    ['ETH','$3,712','-1.02%',0],['NVDA','172.55','+1.47%',1],['AAPL','241.30','-0.31%',0],
-    ['TSLA','319.87','+3.05%',1],['MSFT','512.44','+0.54%',1],['SOL','$182.60','+4.20%',1],
-    ['AMD','168.92','-0.77%',0],['GLD','254.11','+0.19%',1],['VTI','305.66','+0.61%',1]
-  ];
-  const row = arr => arr.map(([s,p,c,u]) =>
-    `<span class="tick"><span class="sym">${s}</span><span class="px">${p}</span><span class="chg ${u?'up':'down'}">${c}</span></span>`
-  ).join('');
-  // Duplicate the set so the -50% scroll loop is seamless.
-  document.getElementById('tickerTrack').innerHTML = row(data) + row(data);
+  // Ticker: TradingView's free widget. No API key; stock quotes are delayed.
+  (function(){
+    const symbols = [
+      ['AMEX:SPY','SPY'],['NASDAQ:QQQ','QQQ'],['AMEX:DIA','DIA'],['AMEX:IWM','IWM'],
+      ['BITSTAMP:BTCUSD','BTC'],['BITSTAMP:ETHUSD','ETH'],['NASDAQ:NVDA','NVDA'],['NASDAQ:AAPL','AAPL'],
+      ['NASDAQ:TSLA','TSLA'],['NASDAQ:MSFT','MSFT'],['NASDAQ:AMD','AMD'],['AMEX:GLD','GLD'],['AMEX:VTI','VTI']
+    ];
+    const s = document.createElement('script');
+    s.src = 'https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';
+    s.async = true;
+    s.textContent = JSON.stringify({
+      symbols: symbols.map(([proName,title]) => ({proName,title})),
+      showSymbolLogo: true, isTransparent: true, displayMode: 'adaptive', colorTheme: 'dark', locale: 'en'
+    });
+    s.onerror = () => { document.getElementById('ticker').style.display = 'none'; };
+    document.querySelector('#ticker .tradingview-widget-container').appendChild(s);
+  })();
 
   // Live Twitch embed: only load when served from a real domain (embed requires a matching parent).
   (function(){
