@@ -105,7 +105,7 @@
   @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,84,112,.6)}70%{box-shadow:0 0 0 10px rgba(255,84,112,0)}100%{box-shadow:0 0 0 0 rgba(255,84,112,0)}}
 
   /* Hero */
-  .hero{padding:22px 0;min-height:calc(100vh - 152px);display:flex;flex-direction:column;justify-content:center}
+  .hero{padding:22px 0;min-height:calc(100vh - 190px);display:flex;flex-direction:column;justify-content:center;scroll-margin-top:220px}
   .hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center}
   @media(max-width:940px){.hero{min-height:0;padding:34px 0}.hero-grid{grid-template-columns:1fr;gap:30px}}
   .hero h1{font-size:clamp(32px,4.6vw,50px);font-weight:700;margin:16px 0 14px}
@@ -120,6 +120,15 @@
   @media(max-width:940px){.hero-cta{gap:14px}.hero-cta .btn{padding:13px 22px;font-size:15px;gap:9px}}
   /* Four pills: an even 2x2 grid, stacked on phones. */
   @media(min-width:521px){.hero-cta{display:grid;grid-template-columns:repeat(2,max-content)}.hero-cta .btn{justify-content:center}}
+  /* Short laptop windows: tighten the nav and hero so the ticker, headline and
+     buttons all fit on the first screen. */
+  @media(min-width:941px) and (max-height:700px){
+    .nav-inner{height:76px}
+    .logo img{height:62px}
+    .hero{padding:14px 0;min-height:calc(100vh - 162px)}
+    .hero h1{font-size:clamp(32px,3.6vw,44px);margin:10px 0 8px}
+    .hero p.sub{font-size:16px;line-height:1.5;margin-bottom:14px}
+  }
   .hero-tags{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
   .htag{display:inline-flex;align-items:center;gap:9px;padding:10px 16px;border-radius:999px;
     background:rgba(0,255,136,.08);border:1px solid rgba(0,255,136,.28);
@@ -151,7 +160,7 @@
   .player-bar .viewers .rd{width:7px;height:7px;border-radius:50%;background:var(--red)}
 
   /* Ticker (TradingView widget) */
-  .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  .ticker{border-bottom:1px solid var(--line);
     background:rgba(255,255,255,.02);overflow:hidden;min-height:72px}
   .ticker-note{text-align:center;color:var(--muted);font-size:11.5px;padding-top:6px}
 
@@ -221,11 +230,17 @@
 
 <span id="top"></span>
 
+<!-- TICKER -->
+<div class="ticker" id="ticker">
+  <div class="ticker-note">Quotes by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> · stocks delayed</div>
+  <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div>
+</div>
+
 <!-- HERO -->
 <div class="hero" id="live">
   <div class="wrap hero-grid">
     <div>
-      <span class="live-badge"><span class="pulse"></span>LIVE NOW ON TWITCH</span>
+      <span class="live-badge"><span class="pulse"></span>LIVE NOW</span>
       <h1>Markets never sleep.<br><span class="grad">Neither do we.</span></h1>
       <p class="sub">Live market data for stocks, crypto, and ETFs — streamed around the clock with lo-fi beats. Trade the tape, vibe to the music.</p>
       <div class="hero-cta">
@@ -265,12 +280,6 @@
       </div>
     </div>
   </div>
-</div>
-
-<!-- TICKER -->
-<div class="ticker" id="ticker">
-  <div class="ticker-note">Quotes by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> · stocks delayed</div>
-  <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div>
 </div>
 
 <!-- FEATURES -->
@@ -369,7 +378,7 @@
     s.async = true;
     s.textContent = JSON.stringify({
       symbols: symbols.map(([proName,title]) => ({proName,title})),
-      showSymbolLogo: true, isTransparent: true, displayMode: 'adaptive', colorTheme: 'dark', locale: 'en'
+      showSymbolLogo: true, isTransparent: true, displayMode: 'regular', colorTheme: 'dark', locale: 'en'
     });
     s.onerror = () => { document.getElementById('ticker').style.display = 'none'; };
     document.querySelector('#ticker .tradingview-widget-container').appendChild(s);
